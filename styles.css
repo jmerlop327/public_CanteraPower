@@ -275,6 +275,11 @@ a.btn {
   text-align: left;
 }
 
+.marca-manual {
+  font-weight: 700;
+  cursor: help;
+}
+
 .tabla-division .celda-num,
 .tabla-division .celda-check {
   text-align: center;
