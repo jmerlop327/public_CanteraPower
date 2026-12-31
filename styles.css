@@ -133,18 +133,54 @@ a.btn {
   margin-top: 0.5rem;
 }
 
-.division-publica-titulo {
-  margin: 1.5rem 0 0.25rem;
-  font-size: 1.15rem;
+.division-bloque {
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.division-cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  background: #f8fafc;
+  cursor: pointer;
+  font-weight: 700;
   color: #1e293b;
+  user-select: none;
+  list-style: none;
 }
 
-.division-publica-titulo:first-child {
-  margin-top: 0;
+.division-cabecera::-webkit-details-marker {
+  display: none;
 }
 
-.grupo-publico {
-  margin-bottom: 1.25rem;
+.division-nombre::before {
+  content: "▸";
+  display: inline-block;
+  margin-right: 0.5rem;
+  color: #2563eb;
+  transition: transform 0.15s ease;
+}
+
+.division-bloque[open] > .division-cabecera .division-nombre::before {
+  transform: rotate(90deg);
+}
+
+.division-bloque[open] > .division-cabecera {
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.division-contador {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #475569;
+  background: #e2e8f0;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
 }
 
 .tabla-publica {
@@ -243,7 +279,7 @@ a.btn {
 
 .tabla-division {
   table-layout: fixed;
-  min-width: 34rem;
+  min-width: 24rem;
 }
 
 .tabla-division th,
@@ -256,23 +292,22 @@ a.btn {
   text-align: left;
 }
 
-.tabla-division .col-jugadores {
+.tabla-division .col-grupo {
   width: 7rem;
   text-align: center;
 }
 
-.tabla-division .col-canteranos {
-  width: 7.5rem;
-  text-align: center;
-}
-
-.tabla-division .col-publicacion {
-  width: 8rem;
+.tabla-division .col-jugadores {
+  width: 9rem;
   text-align: center;
 }
 
 .tabla-division .celda-equipo {
   text-align: left;
+}
+
+.tabla-division .celda-grupo {
+  text-align: center;
 }
 
 .marca-manual {
